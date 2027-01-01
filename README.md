@@ -8,7 +8,7 @@ The box keeps a copy of the packages that its computers need, and each update is
 
 | Version | Which computers | Room on the box |
 |---|---|---|
-| Ubuntu 26.04 | Xubuntu, Ubuntu, Kubuntu, Lubuntu, and Ubuntu MATE, on Intel and AMD | About 2.4 GB for Xubuntu and every program |
+| Ubuntu 26.04 | Xubuntu, Ubuntu, Kubuntu, Lubuntu, and Ubuntu MATE, on Intel and AMD | About 2.5 GB for Xubuntu and every program |
 
 This repository has no packages, only what each box needs to get them: a small file for each Linux version, and a list of
 programs. [What's planned](https://github.com/togetherings-org/plans/issues/89) has the rest, such as Linux Mint and Debian.
@@ -41,7 +41,7 @@ other package from Ubuntu with `EXTRA`.
 ## A box with no internet
 
 1. Plug a USB drive into a box that has internet, and run `sudo offline-linux-packages save /media/usb0` there. The drive needs
-   about 2.5 GB free.
+   about 3 GB free.
 2. Plug it into the other box, and run `sudo offline-linux-packages update --from /media/usb0`.
 
 The drive carries Ubuntu's own signed lists, so the other box refuses a package or a list that someone has changed, whoever
