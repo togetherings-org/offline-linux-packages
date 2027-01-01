@@ -1,0 +1,68 @@
+# Checks every pull request and every change to main.
+name: Check
+
+on:
+  push:
+    branches: [main]     # pull requests run the checks themselves
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: Scripts and the page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: ShellCheck
+        run: git ls-files '*.sh' | xargs shellcheck
+      - name: yamllint
+        run: |
+          pip install --quiet yamllint
+          yamllint --strict .
+      - name: Install nginx and a browser
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends nginx
+          pip install --quiet playwright
+          playwright install --with-deps chromium
+      - name: The page and the settings
+        run: python3 tests/page.py
+
+  real:
+    name: Real packages
+    runs-on: ubuntu-latest
+    container:
+      image: debian:13      # what a box runs
+      options: --privileged  # to make a small Ubuntu system
+    steps:
+      - name: Install what a box has, and debootstrap
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends ca-certificates git python3 gnupg nginx debootstrap
+      - uses: actions/checkout@v7
+      - name: Every desktop and program is there
+        run: |
+          export OFFLINE_LINUX_ROOT=/tmp/box
+          mkdir -p "$OFFLINE_LINUX_ROOT/etc/iiab/install-flags" && touch "$OFFLINE_LINUX_ROOT/etc/iiab/install-flags/iiab-complete"
+          ./install.sh >/dev/null
+          sed -i 's/^DESKTOPS=.*/DESKTOPS=xubuntu ubuntu kubuntu lubuntu ubuntu-mate/' "$OFFLINE_LINUX_ROOT/etc/offline-linux-packages/settings.conf"
+          python3 "$OFFLINE_LINUX_ROOT/usr/local/lib/offline-linux-packages/main.py" update --sizes | tee sizes
+          ! grep -q "leaving out" sizes
+      - name: A box, and a real Ubuntu computer
+        run: python3 tests/real.py
+
+  # The name a "Protect main" ruleset asks for: it passes only when every job above passed.
+  # Add new jobs to "needs".
+  checks-passed:
+    name: Checks passed
+    if: always()
+    needs: [scripts, real]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every check passed
+        run: |
+          echo '${{ toJSON(needs) }}'
+          test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = "false"

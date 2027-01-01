@@ -1,0 +1,10 @@
+# yamllint settings for this repository.
+extends: default
+
+rules:
+  line-length: disable
+  comments: disable
+  comments-indentation: disable
+  document-start: disable
+  truthy:
+    allowed-values: ["true", "false", "True", "False", "on"]
