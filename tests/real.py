@@ -131,8 +131,10 @@ def main():
         said = laptop.do("apt-cache", "policy", "firefox")
         check("~build" in re.search("Candidate: (.*)", said).group(1), "Firefox should be Mozilla's", said)
         laptop.do("apt-get", "install", "-y", "firefox")
-        said = laptop.do("sh", "-c", "ldd /usr/lib/firefox/libxul.so")
-        check("libgtk-3" in said and "not found" not in said, "Firefox should have everything it needs", said)
+        # Its own parts are in its own folder.
+        said = laptop.do("env", "LD_LIBRARY_PATH=/usr/lib/firefox", "ldd", "/usr/lib/firefox/libxul.so")
+        lost = [line.strip() for line in said.splitlines() if "not found" in line]
+        check("libgtk-3" in said and not lost, "Firefox should have everything it needs", "\n".join(lost))
         # This small system has no /proc or home folder of its own, which Firefox wants.
         run("mount", "-t", "proc", "proc", laptop.root + "/proc")
         try:
