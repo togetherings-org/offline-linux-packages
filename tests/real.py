@@ -131,7 +131,15 @@ def main():
         said = laptop.do("apt-cache", "policy", "firefox")
         check("~build" in re.search("Candidate: (.*)", said).group(1), "Firefox should be Mozilla's", said)
         laptop.do("apt-get", "install", "-y", "firefox")
-        check("Mozilla Firefox" in laptop.do("firefox", "--version", ok=None), "Firefox should run")
+        said = laptop.do("sh", "-c", "ldd /usr/lib/firefox/libxul.so")
+        check("libgtk-3" in said and "not found" not in said, "Firefox should have everything it needs", said)
+        # This small system has no /proc or home folder of its own, which Firefox wants.
+        run("mount", "-t", "proc", "proc", laptop.root + "/proc")
+        try:
+            said = laptop.do("env", "HOME=/tmp", "firefox", "--version", ok=None)
+        finally:
+            run("umount", laptop.root + "/proc")
+        check("Mozilla Firefox" in said, "Firefox should run", said)
         print("- Firefox from Mozilla, and not Ubuntu's snap")
 
     # With the same version on the box and on the internet, it comes from the box.
