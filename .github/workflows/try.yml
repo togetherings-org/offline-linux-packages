@@ -1,0 +1,25 @@
+name: Try
+on:
+  push:
+    branches: [claude/try-firefox]
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    container: debian:13
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates git python3 gnupg >/dev/null
+      - uses: actions/checkout@v7
+      - run: |
+          export OFFLINE_LINUX_ROOT=/tmp/box
+          mkdir -p /tmp/box/etc/iiab/install-flags && touch /tmp/box/etc/iiab/install-flags/iiab-complete
+          ./install.sh >/dev/null
+          sed -i 's/^DESKTOPS=.*/DESKTOPS=/; s/^PROGRAMS=.*/PROGRAMS=firefox/' /tmp/box/etc/offline-linux-packages/settings.conf
+          python3 /tmp/box/usr/local/lib/offline-linux-packages/main.py update --sizes || true
+          export APT_CONFIG=/tmp/box/var/lib/offline-linux-packages/apt/ubuntu-26.04/apt.conf
+          cat /tmp/box/var/lib/offline-linux-packages/apt/ubuntu-26.04/preferences
+          apt-cache policy firefox firefox-l10n-fr | head -40
+          apt-cache show firefox | head -60
+          apt-cache show firefox-l10n-fr | head -20
+          apt-get install --print-uris firefox 2>&1 | tail -15 || true
+          apt-get install --print-uris --solver internal firefox firefox-l10n-fr 2>&1 | tail -15 || true
+          curl -s https://packages.mozilla.org/apt/dists/mozilla/Release | head -30 || true
