@@ -72,7 +72,7 @@ class Apt:
             for packages in self.one["pinned"].values():
                 # Mozilla's Firefox, which always has "~build" in its version, in place of Ubuntu's, which is only a pointer to
                 # a snap and has a higher number.
-                f.write("Package: %s\nPin: version *~build*\nPin-Priority: 1000\n\n" % " ".join(packages))
+                f.write("Package: %s\nPin: version /~build/\nPin-Priority: 1000\n\n" % " ".join(packages))
         with open(self.home + "/apt.conf", "w", encoding="utf-8") as f:
             f.write("""Dir::Etc "%(h)s/empty"; Dir::Etc::main "/dev/null"; Dir::Etc::parts "/dev/null";
 Dir::Etc::sourcelist "%(h)s/sources.sources"; Dir::Etc::sourceparts "%(h)s/empty";

@@ -43,7 +43,7 @@ jobs:
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends ca-certificates git python3 gnupg nginx debootstrap
       - uses: actions/checkout@v7
-      - name: Every program and desktop is there
+      - name: Every desktop and program is there
         run: |
           export OFFLINE_LINUX_ROOT=/tmp/box
           mkdir -p "$OFFLINE_LINUX_ROOT/etc/iiab/install-flags" && touch "$OFFLINE_LINUX_ROOT/etc/iiab/install-flags/iiab-complete"

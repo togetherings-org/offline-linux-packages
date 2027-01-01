@@ -174,7 +174,7 @@ def connect_file(one, where, key, state):
     if one["pinned"]:
         # Ubuntu's Firefox is only a pointer to a snap, with a higher version number. Mozilla's always have "~build" in theirs.
         files["/etc/apt/preferences.d/" + name] = "".join(
-            "# Mozilla's own Firefox, in place of Ubuntu's snap\nPackage: %s\nPin: version *~build*\nPin-Priority: 1000\n" % " ".join(packages)
+            "# Mozilla's own Firefox, in place of Ubuntu's snap\nPackage: %s\nPin: version /~build/\nPin-Priority: 1000\n" % " ".join(packages)
             for source, packages in one["pinned"].items() if source == "mozilla")
     # Many boxes have the same name, such as box.lan, and apt stops working with two keys for one address. So a computer has
     # one box of each name: connecting to another box named box.lan takes the first one's place.
