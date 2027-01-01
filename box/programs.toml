@@ -1,0 +1,58 @@
+# The programs on the page, in this order. The setting PROGRAMS chooses from them. docs/versions.md says what each line is for.
+
+[libreoffice]
+title = "LibreOffice"
+en = "Documents, spreadsheets, and presentations. It opens and saves Word, Excel, and PowerPoint files."
+fr = "Documents, feuilles de calcul et présentations. Il ouvre et enregistre les fichiers Word, Excel et PowerPoint."
+packages = ["libreoffice-writer", "libreoffice-calc", "libreoffice-impress", "libreoffice-gtk3", "libreoffice-l10n-fr"]
+icon = ["libreoffice-common", "libreoffice-main"]
+
+[firefox]
+title = "Firefox"
+en = "A web browser, straight from its makers, Mozilla."
+fr = "Un navigateur web, directement de ses créateurs, Mozilla."
+packages = ["firefox", "firefox-l10n-fr"]
+source = "mozilla"
+icon = ["firefox", "default128"]
+
+[vlc]
+title = "VLC"
+en = "Plays almost any video or sound file."
+fr = "Lit presque tous les fichiers vidéo et audio."
+packages = ["vlc"]
+icon = ["vlc-data", "vlc"]
+
+[drawing]
+title = "Drawing"
+en = "Draw, crop, and resize pictures. It's like Paint."
+fr = "Dessiner, recadrer et redimensionner des images. Il ressemble à Paint."
+packages = ["drawing"]
+icon = ["drawing", "com.github.maoschanz.drawing"]
+
+[tuxpaint]
+title = "Tux Paint"
+en = "Drawing for young children, with sounds and stamps."
+fr = "Du dessin pour les jeunes enfants, avec des sons et des tampons."
+packages = ["tuxpaint"]
+icon = ["tuxpaint", "tuxpaint"]
+
+[audacity]
+title = "Audacity"
+en = "Record and edit sound."
+fr = "Enregistrer et modifier des sons."
+packages = ["audacity"]
+icon = ["audacity-data", "audacity"]
+
+[thonny]
+title = "Thonny"
+en = "Write and run Python programs. Made for beginners."
+fr = "Écrire et lancer des programmes Python. Fait pour les débutants."
+packages = ["thonny"]
+icon = ["thonny", "thonny"]
+
+[kiwix]
+title = "Kiwix"
+en = "Read Wikipedia and other websites from a file, anywhere. The Downloads page may have files for it."
+fr = "Lire Wikipédia et d'autres sites depuis un fichier, partout. La page des téléchargements a peut-être des fichiers pour lui."
+packages = ["kiwix"]
+icon = ["kiwix", "kiwix-desktop"]

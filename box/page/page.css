@@ -1,0 +1,49 @@
+/* Offline Linux packages. The colors are Front Desk's (github.com/togetherings-org/front-desk), so the box looks like one place:
+   text is at least 4.5:1 against what's behind it, and the edges of things to press 3:1, in both themes. */
+:root, [data-theme="light"] {
+  --page: #ffffff; --soft: #f1f3f4; --text: #000000; --text2: #4d5156; --edge: #767b82; --line: #dadce0;
+  --accent: #1a4fa3; --on: #ffffff; --point: #ffffff; --point-edge: #000000; color-scheme: light;
+}
+[data-theme="dark"] {
+  --page: #0e1620; --soft: #1e2b38; --text: #ffffff; --text2: #c4ccd5; --edge: #7d8b99; --line: #2c3a48;
+  --accent: #8ab4f8; --on: #0b1d2e; --point: #000000; --point-edge: #ffffff; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden], [lang="fr"] [lang="en"], html:not([lang="fr"]) [lang="fr"] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+a { color: var(--accent); }
+a:hover, a:focus-visible, button:hover, button:focus-visible, summary:focus-visible {
+  outline: none; box-shadow: 0 0 0 3px var(--point), 0 0 0 6px var(--point-edge); position: relative; z-index: 1; border-radius: 6px;
+}
+main:focus { outline: none; }
+.skip { position: absolute; left: 8px; top: -60px; background: var(--page); padding: 8px 12px; z-index: 2; }
+.skip:focus { top: 8px; }
+.heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+nav, main { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+/* Front Desk's menu, where a box has it, floats at the top: the links start below it. */
+nav { padding-top: 52px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }
+nav a + a::before { content: "\203a"; display: inline-block; margin: 0 8px 0 4px; color: var(--text2); }
+.language { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+main { padding-bottom: 40px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 12px 0 4px; }
+h2 { font-size: 21px; margin: 32px 0 6px; }
+h3 { font-size: 18px; line-height: 1.35; margin: 0; }
+p { margin: 4px 0; max-width: 68ch; }
+ul, ol { max-width: 68ch; }
+.small { color: var(--text2); font-size: 15px; }
+.list { list-style: none; margin: 8px 0 0; padding: 0; max-width: none; }
+.list li { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.list .icon { width: 56px; height: 56px; flex: none; object-fit: contain; }
+/* Programs' pictures are made for light backgrounds. */
+[data-theme="dark"] .list .icon { background: #ffffff; border-radius: 10px; padding: 4px; }
+.list div { flex: 1; min-width: 0; }
+.go { display: inline-block; margin: 8px 0 4px; background: var(--accent); color: var(--on); border-radius: 10px; padding: 9px 16px; font-weight: 600; text-decoration: none; }
+code { font: 15px/1.5 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; background: var(--soft); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+li code.line { display: inline-block; margin-top: 4px; }
+ol li { margin-bottom: 8px; }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+.more { margin-top: 32px; }
+summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
+details p { margin-bottom: 14px; }
+@media (max-width: 480px) { h1 { font-size: 25px; } }

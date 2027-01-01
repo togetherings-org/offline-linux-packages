@@ -1,0 +1,41 @@
+# Ubuntu 26.04 LTS, for Intel and AMD computers. docs/versions.md says what each line is for.
+title = "Ubuntu 26.04"
+folder = "ubuntu"           # the box's address for it: /apt/ubuntu
+suite = "resolute"
+version = "26.04"
+architecture = "amd64"
+also = ["Xubuntu", "Kubuntu", "Lubuntu", "Ubuntu MATE"]     # other names for the same system, for the page
+
+# Every computer needs these, whichever desktop it has.
+system = ["ubuntu-standard", "linux-generic", "shim-signed", "grub-efi-amd64-signed", "intel-microcode", "amd64-microcode",
+          "language-pack-en", "language-pack-fr", "language-pack-gnome-en", "language-pack-gnome-fr"]
+
+# What a small install has already. The page leaves it out of how much each program downloads.
+usual = ["ubuntu-standard", "xubuntu-desktop-minimal"]
+
+[desktops]                  # the setting DESKTOPS chooses from these
+xubuntu = ["xubuntu-desktop"]
+ubuntu = ["ubuntu-desktop"]
+kubuntu = ["kubuntu-desktop"]
+lubuntu = ["lubuntu-desktop"]
+ubuntu-mate = ["ubuntu-mate-desktop"]
+
+[sources.ubuntu]
+address = "http://archive.ubuntu.com/ubuntu"
+suites = ["resolute", "resolute-updates"]
+components = ["main", "restricted", "universe", "multiverse"]
+key = "ubuntu.gpg"
+
+[sources.security]
+address = "http://security.ubuntu.com/ubuntu"
+suites = ["resolute-security"]
+components = ["main", "restricted", "universe", "multiverse"]
+key = "ubuntu.gpg"
+
+# Only for Firefox: Ubuntu's own is a snap, which can't come from here.
+[sources.mozilla]
+address = "https://packages.mozilla.org/apt"
+suites = ["mozilla"]
+components = ["main"]
+key_address = "https://packages.mozilla.org/apt/repo-signing-key.gpg"
+fingerprint = "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
